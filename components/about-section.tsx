@@ -53,7 +53,7 @@ export function AboutSection() {
           <motion.div ref={imageRef} variants={itemVariants} className="relative flex justify-center items-center mx-auto" style={{ y: imageY }}>
             <div className="relative aspect-square overflow-hidden rounded-lg flex justify-center items-center">
               <Image
-                src="/prabhas_photo.jpg?height=600&width=650"
+                src="/Photo_new.jpg?height=600&width=650"
                 alt="Profile"
                 width={600}
                 height={600}
