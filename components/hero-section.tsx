@@ -68,16 +68,6 @@ export function HeroSection() {
                   transition={{ delay: 1, duration: 0.8 }}
                 />
               </span>{" "}
-              and{" "}
-              <span className="relative inline-block">
-                <span className="relative z-10">fitness</span>
-                <motion.span
-                  className="absolute bottom-0 left-0 right-0 h-[0.2em] bg-primary/30"
-                  initial={{ width: 0 }}
-                  animate={{ width: "100%" }}
-                  transition={{ delay: 1.2, duration: 0.8 }}
-                />
-              </span>{" "}
               through{" "}
               <span className="relative inline-block">
                 <span className="relative z-10">AI-powered solutions</span>

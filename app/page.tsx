@@ -7,6 +7,7 @@ import { ContactSection } from "../components/contact-section"
 import { Footer } from "../components/footer"
 import { FloatingChatButton } from "../components/chat/floating-chat-button"
 import { PublicationsSection } from "../components/publications-section"
+import { CertificationsSection } from "../components/certifications-section"
 
 console.log({
   HeroSection,
@@ -18,6 +19,7 @@ console.log({
   Footer,
   FloatingChatButton,
   PublicationsSection,
+  CertificationsSection,
 })
 
 export default function Home() {
@@ -27,6 +29,7 @@ export default function Home() {
       <AboutSection />
       <TimelineSection />
       <PublicationsSection />
+      <CertificationsSection />
       <ProjectsSection />
       <SkillsSection />
       <ContactSection />
