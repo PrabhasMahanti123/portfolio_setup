@@ -4,12 +4,11 @@ import type React from "react"
 
 import { useRef, useState } from "react"
 import { motion, useInView } from "framer-motion"
-import { Mail, MapPin, Send, Linkedin, Github, Twitter, Copy } from "lucide-react"
+import { Mail, MapPin, Send, Linkedin, Github, Copy, Sparkles, MessageCircle } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Card, CardContent } from "@/components/ui/card"
-import { SiLeetcode } from "react-icons/si"
 import { Tooltip, TooltipTrigger, TooltipContent } from "@/components/ui/tooltip"
 
 export function ContactSection() {
@@ -78,14 +77,14 @@ export function ContactSection() {
       if (response.ok && data.success) {
         setSubmitStatus("success")
         setSubmitMessage(data.message)
-    // Reset form
-    setFormState({
-      name: "",
-      email: "",
-      subject: "",
-      message: "",
+        // Reset form
+        setFormState({
+          name: "",
+          email: "",
+          subject: "",
+          message: "",
           honeypot: "",
-    })
+        })
       } else {
         setSubmitStatus("error")
         setSubmitMessage(data.error || "Something went wrong. Please try again.")
@@ -118,43 +117,64 @@ export function ContactSection() {
   }
 
   const socialLinks = [
-    { href: "https://github.com/PrabhasMahanti123", icon: <Github className="h-5 w-5" />, label: "GitHub" },
-    { href: "https://www.linkedin.com/in/prabhas-naidu-mahanti-995a39284/", icon: <Linkedin className="h-5 w-5" />, label: "LinkedIn" },
-    { href: "mailto:prabhasnaidu2004@gmail.com", icon: <Mail className="h-5 w-5" />, label: "Email" },
-    // { href: "https://twitter.com/yourusername", icon: <Twitter className="h-5 w-5" />, label: "Twitter" },
-    //{ href: "https://leetcode.com/your_leetcode_username/", icon: <SiLeetcode className="h-5 w-5 text-[#FFA116]" />, label: "LeetCode" },
+    { href: "https://github.com/PrabhasMahanti123", icon: <Github className="h-5 w-5" />, label: "GitHub", color: "hover:text-gray-900 dark:hover:text-white" },
+    { href: "https://www.linkedin.com/in/prabhas-naidu-mahanti-995a39284/", icon: <Linkedin className="h-5 w-5" />, label: "LinkedIn", color: "hover:text-blue-600" },
+    { href: "mailto:prabhasnaidu2004@gmail.com", icon: <Mail className="h-5 w-5" />, label: "Email", color: "hover:text-red-500" },
   ]
 
   return (
-    <section id="contact" className="py-20" aria-label="Contact information and form">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl font-bold mb-4">Get In Touch</h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
+    <section id="contact" className="py-32 relative overflow-hidden" aria-label="Contact information and form">
+      {/* Background */}
+      <div className="absolute inset-0 bg-gradient-to-b from-background via-primary/5 to-background" />
+      <div className="absolute top-20 left-20 w-96 h-96 bg-gradient-to-br from-primary/20 to-secondary/20 rounded-full blur-3xl" />
+      <div className="absolute bottom-20 right-20 w-96 h-96 bg-gradient-to-br from-secondary/20 to-primary/20 rounded-full blur-3xl" />
+
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        {/* Section Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="text-center mb-20"
+        >
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-6">
+            <MessageCircle className="w-4 h-4 text-primary" />
+            <span className="text-sm font-medium">Let's Connect</span>
+          </div>
+
+          <h2 className="text-4xl md:text-6xl font-heading font-bold mb-6">
+            Get In <span className="gradient-text">Touch</span>
+          </h2>
+
+          <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
             Have a project in mind or want to chat? Feel free to reach out. I'm always open to discussing new projects,
             creative ideas, or opportunities to be part of your vision.
           </p>
-        </div>
+
+          <div className="w-24 h-1 bg-gradient-to-r from-primary to-secondary mx-auto rounded-full mt-6" />
+        </motion.div>
 
         <motion.div
           ref={ref}
           variants={containerVariants}
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
-          className="grid lg:grid-cols-2 gap-12"
+          className="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto"
         >
-          <motion.div variants={itemVariants}>
-            <Card>
-              <CardContent className="p-6">
-                <h3 className="text-xl font-semibold mb-6">Contact Information</h3>
+          {/* Contact Info */}
+          <motion.div variants={itemVariants} className="space-y-6">
+            <Card className="glass-strong border-primary/20">
+              <CardContent className="p-8">
+                <h3 className="text-2xl font-heading font-semibold mb-8 gradient-text">Contact Information</h3>
 
                 <div className="space-y-6">
-                  <div className="flex items-start gap-4">
-                    <div className="p-2 rounded-full bg-primary/10">
+                  <div className="flex items-start gap-4 group">
+                    <div className="p-3 rounded-2xl bg-gradient-to-br from-primary/20 to-secondary/20 group-hover:scale-110 transition-transform duration-300">
                       <Mail className="h-5 w-5 text-primary" />
                     </div>
-                    <div>
-                      <h4 className="font-medium">Email</h4>
+                    <div className="flex-1">
+                      <h4 className="font-heading font-semibold mb-1">Email</h4>
                       <div className="flex items-center gap-2">
                         <a
                           href={`mailto:${email}`}
@@ -170,6 +190,7 @@ export function ContactSection() {
                               variant="ghost"
                               aria-label="Copy email"
                               onClick={handleCopy}
+                              className="h-8 w-8"
                             >
                               <Copy className="w-4 h-4" />
                             </Button>
@@ -182,31 +203,30 @@ export function ContactSection() {
                     </div>
                   </div>
 
-                  <div className="flex items-start gap-4">
-                    <div className="p-2 rounded-full bg-primary/10">
-                      <MapPin className="h-5 w-5 text-primary" />
+                  <div className="flex items-start gap-4 group">
+                    <div className="p-3 rounded-2xl bg-gradient-to-br from-secondary/20 to-primary/20 group-hover:scale-110 transition-transform duration-300">
+                      <MapPin className="h-5 w-5 text-secondary" />
                     </div>
                     <div>
-                      <h4 className="font-medium">Location</h4>
+                      <h4 className="font-heading font-semibold mb-1">Location</h4>
                       <p className="text-sm text-muted-foreground">
-                        Vizianagaram, Andhra Pradesh, India   
-                        <br />
+                        Vizianagaram, Andhra Pradesh, India
                       </p>
                     </div>
                   </div>
 
-                  <div>
-                    <h4 className="font-medium mb-3">Connect</h4>
-                    <div className="flex items-center gap-4">
+                  <div className="pt-6 border-t border-border/50">
+                    <h4 className="font-heading font-semibold mb-4">Connect</h4>
+                    <div className="flex items-center gap-3">
                       {socialLinks.map((link, index) => (
                         <motion.a
                           key={index}
                           href={link.href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="p-2 rounded-full bg-muted hover:bg-primary/10 transition-colors"
+                          className={`p-3 rounded-2xl glass hover:bg-primary/10 transition-all duration-300 ${link.color}`}
                           aria-label={link.label}
-                          whileHover={{ y: -5 }}
+                          whileHover={{ y: -5, scale: 1.1 }}
                           whileTap={{ scale: 0.95 }}
                         >
                           {link.icon}
@@ -217,17 +237,28 @@ export function ContactSection() {
                 </div>
               </CardContent>
             </Card>
+
+            {/* Decorative Element */}
+            <motion.div
+              className="hidden lg:block p-8 rounded-3xl glass relative overflow-hidden"
+              whileHover={{ scale: 1.02 }}
+            >
+              <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-secondary/10" />
+              <div className="relative z-10">
+                <Sparkles className="w-12 h-12 text-primary mb-4" />
+                <h4 className="text-xl font-heading font-bold mb-2">Let's build something amazing together!</h4>
+                <p className="text-muted-foreground">I'm always excited to work on innovative projects and collaborate with talented people.</p>
+              </div>
+            </motion.div>
           </motion.div>
 
+          {/* Contact Form */}
           <motion.div variants={itemVariants}>
-            <Card>
-              <CardContent className="p-6">
-                <h3 className="text-xl font-semibold mb-6">Send Me a Message</h3>
-                <div className="mb-4">
-                  <span className="text-sm text-muted-foreground">Your message will be sent to: </span>
-                  <span className="font-semibold text-primary">prabhasnaidu2004@gmail.com</span>
-                </div>
-                <form onSubmit={handleSubmit} className="space-y-4">
+            <Card className="glass-strong border-primary/20">
+              <CardContent className="p-8">
+                <h3 className="text-2xl font-heading font-semibold mb-6 gradient-text">Send Me a Message</h3>
+
+                <form onSubmit={handleSubmit} className="space-y-6">
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div className="space-y-2">
                       <label htmlFor="name" className="text-sm font-medium">
@@ -240,23 +271,26 @@ export function ContactSection() {
                         required
                         value={formState.name}
                         onChange={handleChange}
+                        className="glass border-primary/20 focus:border-primary/40"
                       />
                     </div>
                     <div className="space-y-2">
                       <label htmlFor="email" className="text-sm font-medium">
-                        Your Email <span className="text-red-500">*</span>
+                        Email <span className="text-red-500">*</span>
                       </label>
                       <Input
                         id="email"
                         name="email"
                         type="email"
-                        placeholder="Your email"
+                        placeholder="your@email.com"
                         required
                         value={formState.email}
                         onChange={handleChange}
+                        className="glass border-primary/20 focus:border-primary/40"
                       />
                     </div>
                   </div>
+
                   <div className="space-y-2">
                     <label htmlFor="subject" className="text-sm font-medium">
                       Subject <span className="text-red-500">*</span>
@@ -264,12 +298,14 @@ export function ContactSection() {
                     <Input
                       id="subject"
                       name="subject"
-                      placeholder="Subject"
+                      placeholder="What's this about?"
                       required
                       value={formState.subject}
                       onChange={handleChange}
+                      className="glass border-primary/20 focus:border-primary/40"
                     />
                   </div>
+
                   <div className="space-y-2">
                     <label htmlFor="message" className="text-sm font-medium">
                       Message <span className="text-red-500">*</span>
@@ -277,13 +313,15 @@ export function ContactSection() {
                     <Textarea
                       id="message"
                       name="message"
-                      placeholder="Your message"
+                      placeholder="Tell me about your project..."
                       rows={5}
                       required
                       value={formState.message}
                       onChange={handleChange}
+                      className="glass border-primary/20 focus:border-primary/40 resize-none"
                     />
                   </div>
+
                   {/* Honeypot field for spam protection */}
                   <div className="hidden">
                     <input
@@ -294,19 +332,25 @@ export function ContactSection() {
                       autoComplete="off"
                     />
                   </div>
+
                   {/* Success/Error Messages */}
                   {submitStatus === "success" && (
-                    <div className="p-3 bg-green-50 border border-green-200 rounded-md">
-                      <p className="text-sm text-green-800">{submitMessage}</p>
+                    <div className="p-4 bg-green-500/10 border border-green-500/20 rounded-2xl">
+                      <p className="text-sm text-green-600 dark:text-green-400">{submitMessage}</p>
                     </div>
                   )}
                   {submitStatus === "error" && (
-                    <div className="p-3 bg-red-50 border border-red-200 rounded-md">
-                      <p className="text-sm text-red-800">{submitMessage}</p>
+                    <div className="p-4 bg-red-500/10 border border-red-500/20 rounded-2xl">
+                      <p className="text-sm text-red-600 dark:text-red-400">{submitMessage}</p>
                     </div>
                   )}
+
                   <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-                    <Button type="submit" className="w-full gap-2" disabled={isSubmitting}>
+                    <Button
+                      type="submit"
+                      className="w-full gap-2 bg-gradient-to-r from-primary to-secondary hover:shadow-lg hover:shadow-primary/50 transition-all duration-300"
+                      disabled={isSubmitting}
+                    >
                       {isSubmitting ? (
                         <>
                           <svg

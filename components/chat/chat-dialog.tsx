@@ -131,7 +131,8 @@ export function ChatDialog({ onClose }: { onClose: () => void }) {
       })
 
       if (!response.ok) {
-        throw new Error("Failed to get response")
+        const errorData = await response.json().catch(() => ({}));
+        throw new Error(errorData.error || "Failed to get response");
       }
 
       const data = await response.json()
@@ -144,12 +145,12 @@ export function ChatDialog({ onClose }: { onClose: () => void }) {
       }
 
       setMessages((prev) => [...prev, assistantMessage])
-    } catch (error) {
+    } catch (error: any) {
       console.error("Error calling chat API:", error)
-      
+
       const errorMessage: Message = {
         id: (Date.now() + 1).toString(),
-        content: "Sorry, I'm having trouble connecting right now. Please try again later.",
+        content: error.message || "Sorry, I'm having trouble connecting right now. Please try again later.",
         role: "assistant",
         timestamp: new Date(),
       }
@@ -205,9 +206,8 @@ export function ChatDialog({ onClose }: { onClose: () => void }) {
                   className={`flex ${message.role === "assistant" ? "justify-start" : "justify-end"}`}
                 >
                   <div
-                    className={`rounded-lg px-4 py-2 max-w-[80%] ${
-                      message.role === "assistant" ? "bg-muted text-foreground" : "bg-primary text-primary-foreground"
-                    }`}
+                    className={`rounded-lg px-4 py-2 max-w-[80%] ${message.role === "assistant" ? "bg-muted text-foreground" : "bg-primary text-primary-foreground"
+                      }`}
                   >
                     <div className="flex items-center gap-2 mb-1">
                       {message.role === "assistant" ? <Bot className="h-3 w-3" /> : <User className="h-3 w-3" />}

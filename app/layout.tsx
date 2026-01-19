@@ -1,18 +1,21 @@
+
 import type React from "react"
 import type { Metadata } from "next"
-import { Inter } from "next/font/google"
+import { Inter, Space_Grotesk } from "next/font/google"
 import { ThemeProvider } from "@/components/theme-provider"
-import { Navbar } from "@/components/navbar"
 import "./globals.css"
 import HashRedirector from "@/components/hash-redirector"
 import { TooltipProvider } from "@/components/ui/tooltip"
 
-const inter = Inter({ subsets: ["latin"] })
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
+const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-space-grotesk" })
 
 export const metadata: Metadata = {
-  title: "Portfolio | Prabhas",
-  description: "Personal portfolio website showcasing my work and skills",
+  title: "Prabhas Mahanti | AI Engineer",
+  description: "Personal portfolio of Prabhas Mahanti, an AI Engineer and Full-Stack Developer specializing in Generative AI and modern web technologies.",
 }
+
+import { SmoothScroll } from "@/components/smooth-scroll";
 
 export default function RootLayout({
   children,
@@ -20,13 +23,14 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${spaceGrotesk.variable}`}>
       <body className={inter.className}>
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
           <TooltipProvider>
-            <Navbar />
+            <SmoothScroll>
+              {children}
+            </SmoothScroll>
             <HashRedirector />
-            {children}
           </TooltipProvider>
         </ThemeProvider>
       </body>
