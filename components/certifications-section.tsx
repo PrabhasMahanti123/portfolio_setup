@@ -11,6 +11,9 @@ import { certificationsData } from "@/lib/data"
 import { CardContainer, CardBody, CardItem } from "./ui/3d-card"
 import { Spotlight } from "./ui/spotlight"
 
+// Use static SVG logo files in public/ for better fidelity and consistent sizing.
+// Files: /aws-logo.svg and /oracle-logo.svg
+
 type Certification = {
   id: number
   title: string
@@ -85,14 +88,26 @@ export function CertificationsSection() {
                   className="h-full rounded-xl"
                   spotlightColor="rgba(255, 255, 255, 0.25)"
                 >
-                  <div className="relative z-10 flex flex-col h-full p-8">
-                    {/* Header */}
-                    <div className="flex items-start gap-4 mb-6">
-                      <CardItem translateZ={50} className={`p-4 rounded-2xl bg-gradient-to-br ${cert.color} text-white shadow-lg`}>
-                        <cert.icon className="h-6 w-6" />
-                      </CardItem>
+                  <div className="relative z-10 flex flex-col h-full p-6">
+                    {/* Header band: uses the blank area inside the card to host a centered badge */}
+                    <div className="w-full mb-6">
+                      <div className="mx-auto flex items-center justify-center h-36 w-full max-w-[560px] rounded-2xl bg-black/30">
+                        {cert.issuer?.toLowerCase().includes("amazon") ? (
+                          <img src="/aws-logo.svg" alt="AWS logo" className="h-28 w-28 object-contain rounded-full shadow-lg" />
+                        ) : cert.issuer?.toLowerCase().includes("oracle") ? (
+                          <img src="/oracle-logo.svg" alt="Oracle logo" className="h-28 w-28 object-contain rounded-full shadow-lg" />
+                        ) : (
+                          <div className="h-28 w-28 flex items-center justify-center rounded-full bg-white/5 shadow-lg">
+                            <cert.icon className="h-10 w-10" />
+                          </div>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Header content (title, issuer, date) placed under the header band */}
+                    <div className="flex items-start gap-6 mb-6">
                       <div className="flex-1">
-                        <CardItem translateZ={60} className="text-xl font-heading font-bold text-white leading-tight mb-2">
+                        <CardItem translateZ={60} className="text-xl md:text-2xl font-heading font-bold text-white leading-tight mb-2">
                           {cert.title}
                         </CardItem>
                         <CardItem translateZ={40} className="text-lg font-semibold gradient-text mb-2">

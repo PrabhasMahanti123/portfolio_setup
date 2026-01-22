@@ -62,7 +62,7 @@ export function HeroNew() {
                         View Projects <ArrowRight className="ml-2 h-4 w-4" />
                     </Button>
 
-                    <a href="/PrabhasMahanti_Resume.pdf" download="PrabhasMahanti_Resume.pdf">
+                    <a href="/Prabhas_Naidu_ValueHealth.pdf" download="Prabhas_Naidu_ValueHealth.pdf">
                         <Button
                             borderRadius="1.75rem"
                             className="bg-slate-900 text-white border-neutral-200 dark:border-slate-800"

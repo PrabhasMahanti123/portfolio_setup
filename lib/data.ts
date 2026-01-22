@@ -123,7 +123,7 @@ export const certificationsData = [
         id: 2,
         title: "AWS Cloud Practitioner",
         issuer: "Amazon Web Services",
-        issueDate: "September 2024",
+        issueDate: "September 2025",
         description: "Foundational understanding of AWS Cloud concepts, services, security, architecture, pricing, and support to build secure and robust cloud applications.",
         url: "https://www.credly.com/badges/e99e7df5-9928-449a-9034-a8c03d6275f6/linked_in_profile",
         icon: Award,
