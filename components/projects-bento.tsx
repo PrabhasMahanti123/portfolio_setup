@@ -42,7 +42,7 @@ export function ProjectsBento() {
                                                 {project.description}
                                             </span>
                                         </div>
-                                        <div className="flex flex-1 w-full rounded-lg mt-4 bg-gradient-to-br from-violet-500 via-purple-500 to-blue-500" />
+                                        <div className={cn("flex flex-1 w-full rounded-lg mt-4 bg-gradient-to-br", project.gradient || "from-violet-500 via-purple-500 to-blue-500")} />
 
                                         <div className="flex flex-wrap gap-2 mt-4">
                                             {project.tags.map((tag) => (

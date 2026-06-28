@@ -2,7 +2,7 @@
 
 import { useState, useRef } from "react"
 import { motion, useInView } from "framer-motion"
-import { ExternalLink, Github, Code2, Database, Brain, Sparkles } from "lucide-react"
+import { ExternalLink, Github, Code2, Database, Brain, Sparkles, Terminal } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 
@@ -23,6 +23,24 @@ export function ProjectsSection() {
   const projects: Project[] = [
     {
       id: 1,
+      title: "Medicare Formulary Extractor",
+      description: "An agentic health-tech extraction pipeline utilizing LangGraph, Playwright, and AWS Bedrock to retrieve Medicare plan data. Routes dynamically between direct API, browser automation, and LLM page parsing.",
+      tags: ["LangGraph", "Playwright", "AWS Bedrock", "MCP", "Python"],
+      githubUrl: "https://github.com/PrabhasMahanti123/formulary_automation",
+      icon: <Sparkles className="h-8 w-8" />,
+      gradient: "from-orange-500 to-amber-500"
+    },
+    {
+      id: 2,
+      title: "MaestroFlow",
+      description: "A hybrid hierarchical multi-agent orchestrator utilizing LangGraph and FastAPI. Decomposes user requests into execution plans, driving specialized agents with real-time SSE logs on a responsive web dashboard.",
+      tags: ["LangGraph", "FastAPI", "Python", "LangChain"],
+      githubUrl: "https://github.com/PrabhasMahanti123/MaestroFlow",
+      icon: <Terminal className="h-8 w-8" />,
+      gradient: "from-teal-500 to-emerald-500"
+    },
+    {
+      id: 3,
       title: "MedGPT",
       description:
         "Conversational AI assistant that analyzes medical symptoms and recommends nearby doctors in Chennai using advanced NLP and location-based services.",
@@ -32,17 +50,7 @@ export function ProjectsSection() {
       gradient: "from-violet-500 to-fuchsia-500"
     },
     {
-      id: 2,
-      title: "GYM Pro Manager",
-      description:
-        "Comprehensive gym management platform streamlining operations for administrators and members with workout scheduling, booking system, and progress tracking.",
-      tags: ["React", "MongoDB", "Node.js", "Express.js", "Tailwind CSS"],
-      githubUrl: "https://github.com/PrabhasMahanti123/Gym_Pro_Manager",
-      icon: <Code2 className="h-8 w-8" />,
-      gradient: "from-cyan-500 to-blue-500"
-    },
-    {
-      id: 3,
+      id: 4,
       title: "Q&A Chatbot for Government Schemes",
       description: "Intelligent chatbot providing instant information about government schemes and programs, making public services more accessible to citizens.",
       tags: ["Python", "Langchain", "Mistral", "Streamlit"],

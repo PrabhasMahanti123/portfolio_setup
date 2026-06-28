@@ -61,30 +61,43 @@ export const skillsData = [
 export const projectsData = [
     {
         id: 1,
+        title: "Medicare Formulary Extractor",
+        description: "An agentic health-tech extraction pipeline utilizing LangGraph, Playwright, and AWS Bedrock to retrieve Medicare plan data. Routes dynamically between direct API, browser automation, and LLM page parsing.",
+        tags: ["LangGraph", "Playwright", "AWS Bedrock", "MCP", "Python"],
+        link: "https://github.com/PrabhasMahanti123/formulary_automation",
+        category: "AI",
+        featured: true,
+        gradient: "from-orange-500 via-amber-500 to-yellow-500",
+    },
+    {
+        id: 2,
+        title: "MaestroFlow",
+        description: "A hybrid hierarchical multi-agent orchestrator utilizing LangGraph and FastAPI. Decomposes user requests into execution plans, driving specialized agents with real-time SSE logs on a responsive web dashboard.",
+        tags: ["LangGraph", "FastAPI", "Python", "LangChain"],
+        link: "https://github.com/PrabhasMahanti123/MaestroFlow",
+        category: "AI",
+        featured: true,
+        gradient: "from-teal-500 via-emerald-500 to-green-500",
+    },
+    {
+        id: 3,
         title: "MedGPT",
         description: "Conversational AI assistant that analyzes medical symptoms and recommends nearby doctors using advanced NLP and geospatial data.",
         tags: ["Python", "LangChain", "AWS Bedrock", "Streamlit"],
         link: "https://github.com/PrabhasMahanti123/MedGPT",
         category: "AI",
         featured: true,
+        gradient: "from-violet-500 via-fuchsia-500 to-pink-500",
     },
     {
-        id: 2,
-        title: "GYM Pro Manager",
-        description: "A comprehensive SaaS platform for gym management, featuring membership tracking, workout scheduling, and analytics.",
-        tags: ["React", "Node.js", "MongoDB", "Tailwind"],
-        link: "https://github.com/PrabhasMahanti123/Gym_Pro_Manager",
-        category: "Web",
-        featured: true,
-    },
-    {
-        id: 3,
+        id: 4,
         title: "GovScheme Bot",
         description: "RAG-based chatbot providing instant, accurate information about government schemes in multiple languages.",
         tags: ["Mistral 7B", "Python", "Vector DB"],
         link: "https://github.com/PrabhasMahanti123/mistral_api",
         category: "AI",
         featured: true,
+        gradient: "from-pink-500 via-rose-500 to-orange-500",
     }
 ]
 
