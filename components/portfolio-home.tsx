@@ -1,6 +1,7 @@
 import { ArrowUpRight, ArrowDown, Download, Github, Linkedin, Mail, Code2, Workflow, BookOpen, ScanLine, GraduationCap, Home, Briefcase, User, Sparkles } from "lucide-react"
 import { personalData, projectsData, experienceData, skillsData, certificationsData } from "@/lib/data"
 import { PortfolioContact } from "./portfolio-contact"
+import { PortfolioBlogs } from "./portfolio-blogs"
 import { AnimatedWords } from "./animated-words"
 import { PortfolioMotion } from "./portfolio-motion"
 import { HeroAtmosphere, ProjectScene } from "./portfolio-scenes"
@@ -16,7 +17,7 @@ export function PortfolioHome() {
     <header className="site-header">
       <div className="wrap header-inner">
         <a className="brand" href="#home" aria-label="Prabhas Mahanti home"><span className="brand-mark">pm<span>.</span></span><span className="brand-name">Prabhas Mahanti</span></a>
-        <nav className="site-nav" aria-label="Main navigation"><a href="#projects">Work</a><a href="#experience" className="nav-extra">Experience</a><a href="#about" className="nav-extra">About</a><a href="#contact" className="nav-contact">Let’s talk <ArrowUpRight size={14} aria-hidden="true" /></a></nav>
+        <nav className="site-nav" aria-label="Main navigation"><a href="#projects">Work</a><a href="#experience" className="nav-extra">Experience</a><a href="#about" className="nav-extra">About</a><a href="#blogs">Blogs</a><a href="#contact" className="nav-contact">Let’s talk <ArrowUpRight size={14} aria-hidden="true" /></a></nav>
       </div>
     </header>
     <main id="main-content">
@@ -65,6 +66,7 @@ export function PortfolioHome() {
         <div className="credentials-grid">{certificationsData.map(cert => <a className="credential-card" data-reveal key={cert.id} href={cert.url} target="_blank" rel="noopener noreferrer"><span className="credential-type">CERTIFICATION / {cert.issuer}</span><h3>{cert.title}</h3><div><span>{cert.issueDate}</span><ArrowUpRight size={20} aria-hidden="true" /></div></a>)}</div>
         <article id="publications" className="publication" data-reveal><span className="credential-type">PUBLICATION / IEEE · 2024</span><a href="https://doi.org/10.1109/TEMSCON-ASPAC59527.2023.10531394" target="_blank" rel="noopener noreferrer"><h3>Handwritten Digit Recognition using Convolutional Neural Network</h3><ArrowUpRight size={22} aria-hidden="true" /></a><p>TEMSCON Asia-Pacific · DOI: 10.1109/TEMSCON-ASPAC59527.2023.10531394</p></article>
       </div></section>
+      <PortfolioBlogs />
       <PortfolioContact />
     </main>
     <nav className="floating-dock" aria-label="Section shortcuts">
