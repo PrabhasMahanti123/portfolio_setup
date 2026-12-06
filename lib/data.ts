@@ -49,10 +49,10 @@ export const projectsData = [
   {
     id: 3,
     title: "Agentic AI Formulary WebScraper",
-    description: "Healthcare automation project for collecting Medicare plan details with LangGraph, AWS Bedrock, and Playwright. Project source will be added in a future update.",
+    description: "Healthcare automation project for collecting Medicare plan details with LangGraph, AWS Bedrock, and Playwright.",
     tags: ["Python", "LangGraph", "AWS Bedrock", "Playwright"],
-    link: "",
-    status: "Source coming soon",
+    link: "https://github.com/PrabhasMahanti123/formulary_automation_1",
+    status: "Source available",
     category: "AI", featured: true,
     gradient: "from-orange-500 to-amber-500",
   },
