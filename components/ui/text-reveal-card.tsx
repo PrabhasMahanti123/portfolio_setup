@@ -1,6 +1,6 @@
 "use client";
 import React, { useRef } from "react";
-import { useScroll, useTransform, motion } from "framer-motion";
+import { useScroll, useTransform, motion, type MotionValue } from "framer-motion";
 
 export const TextRevealCard = ({
     text,
@@ -23,15 +23,16 @@ export const TextRevealCard = ({
                 {words.map((word, i) => {
                     const start = i / words.length;
                     const end = start + (1 / words.length);
-                    const opacity = useTransform(scrollYProgress, [start, end], [0.1, 1]);
                     return (
-                        <span key={i} className="mr-2 relative">
-                            <span className="absolute opacity-10">{word}</span>
-                            <motion.span style={{ opacity }}>{word}</motion.span>
-                        </span>
+                        <RevealWord key={i} word={word} progress={scrollYProgress} start={start} end={end} />
                     );
                 })}
             </p>
         </div>
     );
 };
+
+function RevealWord({ word, progress, start, end }: { word: string; progress: MotionValue<number>; start: number; end: number }) {
+    const opacity = useTransform(progress, [start, end], [0.1, 1]);
+    return <span className="mr-2 relative"><span className="absolute opacity-10">{word}</span><motion.span style={{ opacity }}>{word}</motion.span></span>;
+}

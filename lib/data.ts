@@ -2,122 +2,71 @@
 import { Github, Linkedin, Mail, Twitter, User, Code2, Database, Brain, Sparkles, Terminal, Smartphone, Shield, Award } from "lucide-react"
 
 export const personalData = {
-    name: "Prabhas Mahanti",
-    role: "AI Engineer",
-    tagline: "Crafting intelligent solutions that transform healthcare through cutting-edge AI.",
-    about: "I am a passionate AI Engineer and Full-Stack Developer with a deep focus on building scalable, intelligent applications. My expertise lies in bridging the gap between complex AI models and intuitive user interfaces. I specialize in Generative AI, Computer Vision, and modern web technologies.",
-    email: "your.email@example.com",
-    github: "https://github.com/PrabhasMahanti123",
-    linkedin: "https://linkedin.com/in/yourprofile",
-    location: "New Delhi, India",
+  name: "Prabhas Naidu Mahanti",
+  role: "Generative AI Engineer",
+  tagline: "Building agentic workflows, retrieval systems, and healthcare automation.",
+  about: "I am a Generative AI Engineer at Connected Value Health Solutions. I build healthcare data pipelines, RAG assistants, and agentic automation using Python, LangChain, LangGraph, FastAPI, and AWS. My work spans benefit verification, large-scale PostgreSQL processing, and conversational AI. I hold a B.Tech in Computer Science and Engineering (Artificial Intelligence) from Amrita School of Engineering (2021–2025), with a CGPA of 8.12.",
+  email: "prabhasnaidu2004@gmail.com",
+  github: "https://github.com/PrabhasMahanti123",
+  linkedin: "https://www.linkedin.com/in/prabhas-naidu-mahanti-995a39284/",
+  location: "Vizianagaram, Andhra Pradesh, India",
 }
 
 export const socialLinks = [
-    {
-        name: "GitHub",
-        url: "https://github.com/PrabhasMahanti123",
-        icon: Github,
-    },
-    {
-        name: "LinkedIn",
-        url: "https://linkedin.com/in/yourprofile",
-        icon: Linkedin,
-    },
-    {
-        name: "Twitter",
-        url: "https://twitter.com/yourhandle",
-        icon: Twitter,
-    },
-    {
-        name: "Email",
-        url: "mailto:your.email@example.com",
-        icon: Mail,
-    },
+  { name: "GitHub", url: personalData.github, icon: Github },
+  { name: "LinkedIn", url: personalData.linkedin, icon: Linkedin },
+  { name: "Email", url: `mailto:${personalData.email}`, icon: Mail },
 ]
 
 export const skillsData = [
-    {
-        category: "Languages",
-        skills: ["Python", "TypeScript", "JavaScript", "SQL", "C++"],
-        icon: Terminal
-    },
-    {
-        category: "AI & ML",
-        skills: ["TensorFlow", "PyTorch", "LangChain", "OpenAI API", "Hugging Face", "RAG"],
-        icon: Brain
-    },
-    {
-        category: "Frontend",
-        skills: ["React", "Next.js", "Tailwind CSS", "Framer Motion", "Three.js"],
-        icon: Code2
-    },
-    {
-        category: "Backend",
-        skills: ["Node.js", "FastAPI", "PostgreSQL", "MongoDB", "Redis"],
-        icon: Database
-    },
+  { category: "Languages & Databases", skills: ["Python", "Java", "SQL", "PostgreSQL", "ChromaDB", "PGVector"], icon: Database },
+  { category: "AI Frameworks", skills: ["LangChain", "LangGraph", "Hugging Face", "RAGAS", "FastAPI", "Playwright", "Streamlit", "Twilio"], icon: Brain },
+  { category: "Cloud & Tools", skills: ["AWS", "GCP", "Git", "Claude", "Gemini", "Mistral", "Ollama"], icon: Terminal },
+  { category: "Specializations", skills: ["Agentic AI", "RAG", "Hybrid Search", "Prompt Engineering", "Fine-Tuning"], icon: Code2 },
 ]
 
 export const projectsData = [
-    {
-        id: 1,
-        title: "Medicare Formulary Extractor",
-        description: "An agentic health-tech extraction pipeline utilizing LangGraph, Playwright, and AWS Bedrock to retrieve Medicare plan data. Routes dynamically between direct API, browser automation, and LLM page parsing.",
-        tags: ["LangGraph", "Playwright", "AWS Bedrock", "MCP", "Python"],
-        link: "https://github.com/PrabhasMahanti123/formulary_automation",
-        category: "AI",
-        featured: true,
-        gradient: "from-orange-500 via-amber-500 to-yellow-500",
-    },
-    {
-        id: 2,
-        title: "MaestroFlow",
-        description: "A hybrid hierarchical multi-agent orchestrator utilizing LangGraph and FastAPI. Decomposes user requests into execution plans, driving specialized agents with real-time SSE logs on a responsive web dashboard.",
-        tags: ["LangGraph", "FastAPI", "Python", "LangChain"],
-        link: "https://github.com/PrabhasMahanti123/MaestroFlow",
-        category: "AI",
-        featured: true,
-        gradient: "from-teal-500 via-emerald-500 to-green-500",
-    },
-    {
-        id: 3,
-        title: "MedGPT",
-        description: "Conversational AI assistant that analyzes medical symptoms and recommends nearby doctors using advanced NLP and geospatial data.",
-        tags: ["Python", "LangChain", "AWS Bedrock", "Streamlit"],
-        link: "https://github.com/PrabhasMahanti123/MedGPT",
-        category: "AI",
-        featured: true,
-        gradient: "from-violet-500 via-fuchsia-500 to-pink-500",
-    },
-    {
-        id: 4,
-        title: "GovScheme Bot",
-        description: "RAG-based chatbot providing instant, accurate information about government schemes in multiple languages.",
-        tags: ["Mistral 7B", "Python", "Vector DB"],
-        link: "https://github.com/PrabhasMahanti123/mistral_api",
-        category: "AI",
-        featured: true,
-        gradient: "from-pink-500 via-rose-500 to-orange-500",
-    }
+  {
+    id: 1,
+    title: "Hierarchical Multi-Agent Orchestrator",
+    description: "A local orchestration MVP built on browser and Python workers. Runs dependency-aware task plans with bounded concurrency, failure propagation, approval gates, and execution traces.",
+    tags: ["TypeScript", "Playwright", "Python", "Task DAG"],
+    link: "https://github.com/PrabhasMahanti123/portfolio_setup/tree/codex/multi-agent-orchestration",
+    status: "Source available",
+    category: "AI", featured: true,
+    gradient: "from-teal-500 to-emerald-500",
+  },
+  {
+    id: 2,
+    title: "MediRAG: Clinical Q&A Assistant",
+    description: "A reference implementation for question answering over clinical PDFs, with page-level evidence, BM25 and vector retrieval, optional Gemini generation, a FastAPI service, and Streamlit interface.",
+    tags: ["Python", "ChromaDB", "FastAPI", "LangChain", "Streamlit"],
+    link: "https://github.com/PrabhasMahanti123/portfolio_setup/tree/codex/medirag",
+    status: "Reference implementation",
+    category: "AI", featured: true,
+    gradient: "from-violet-500 to-fuchsia-500",
+  },
+  {
+    id: 3,
+    title: "Agentic AI Formulary WebScraper",
+    description: "Healthcare automation project for collecting Medicare plan details with LangGraph, AWS Bedrock, and Playwright. Project source will be added in a future update.",
+    tags: ["Python", "LangGraph", "AWS Bedrock", "Playwright"],
+    link: "",
+    status: "Source coming soon",
+    category: "AI", featured: true,
+    gradient: "from-orange-500 to-amber-500",
+  },
 ]
 
 export const experienceData = [
-    {
-        id: 1,
-        title: "Associate Software Engineer - GEN AI",
-        company: "Connected Value Health Solutions",
-        date: "Jan 2025 - Present",
-        description: "Built a React based LLM voice agent for human-like calls to automate bookings, reschedules, cancellations, and info via PostgreSQL. Integrated with AWS services for real-time data processing and analytics.",
-        skills: ["AWS", "GEN AI", "Python", "FastAPI"],
-    },
-    {
-        id: 2,
-        title: "AI/ML Intern",
-        company: "OnFocus Software Pvt Ltd.",
-        date: "May 2024 - June 2024",
-        description: "Developed PropGPT using LangChain and RAG to streamline property data workflows. Built a dataset of 1,000+ TGRERA-registered properties for accurate real estate information retrieval.",
-        skills: ["Python", "LangChain", "OpenAI API", "FastAPI", "RAG"],
-    }
+  {
+    id: 1,
+    title: "GEN AI Engineer",
+    company: "Connected Value Health Solutions",
+    date: "Jan 2025 – Present",
+    description: "Designed an Electronic Benefit Verification pipeline using Mistral OCR and LLMs to organize 60M+ drug records in PostgreSQL. Built audited batch processing, optimized queries with partitioning and indexing, and developed a Twilio/Gemini RAG call center assistant and SQL-agent appointment scheduling.",
+    skills: ["Python", "Mistral", "PostgreSQL", "AWS", "LangChain", "Twilio", "Gemini"],
+  },
 ]
 
 export const certificationsData = [

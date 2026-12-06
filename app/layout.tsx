@@ -11,8 +11,8 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
 const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-space-grotesk" })
 
 export const metadata: Metadata = {
-  title: "Prabhas Mahanti | AI Engineer",
-  description: "Personal portfolio of Prabhas Mahanti, an AI Engineer and Full-Stack Developer specializing in Generative AI and modern web technologies.",
+  title: "Prabhas Naidu Mahanti | Generative AI Engineer",
+  description: "Portfolio of Prabhas Naidu Mahanti: Generative AI Engineer building agent orchestration, RAG assistants, and healthcare automation.",
 }
 
 import { SmoothScroll } from "@/components/smooth-scroll";

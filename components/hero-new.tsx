@@ -12,7 +12,7 @@ import { ArrowRight, Download } from "lucide-react";
 export function HeroNew() {
     const words = [
         {
-            text: "Prabhas",
+            text: "Prabhas Naidu",
         },
         {
             text: "Mahanti",
@@ -20,7 +20,7 @@ export function HeroNew() {
     ];
 
     return (
-        <LampContainer>
+        <div id="home"><LampContainer>
             <Particles count={30} />
             <GlitchTransition>
                 <motion.h1
@@ -38,7 +38,7 @@ export function HeroNew() {
                     </div>
                     <div className="text-2xl md:text-4xl font-light mt-4 h-12">
                         <HolographicText className="text-cyan-500">
-                            Generative AI Developer
+                            Generative AI Engineer
                         </HolographicText>
                     </div>
                 </motion.h1>
@@ -64,6 +64,7 @@ export function HeroNew() {
 
                     <a href="/Prabhas_Naidu_GenAI_Resume.pdf" download="Prabhas_Naidu_GenAI_Resume.pdf">
                         <Button
+                            as="span"
                             borderRadius="1.75rem"
                             className="bg-slate-900 text-white border-neutral-200 dark:border-slate-800"
                         >
@@ -72,6 +73,6 @@ export function HeroNew() {
                     </a>
                 </motion.div>
             </GlitchTransition>
-        </LampContainer>
+        </LampContainer></div>
     );
 }

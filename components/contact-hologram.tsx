@@ -133,10 +133,10 @@ export function ContactHologram() {
                                             <div className="p-3 rounded-full bg-primary/10 text-primary group-hover:scale-110 transition-transform">
                                                 <Mail className="w-5 h-5" />
                                             </div>
-                                            <div className="flex-1">
+                                            <div className="flex-1 min-w-0">
                                                 <p className="text-xs font-mono text-muted-foreground mb-1">TARGET_EMAIL</p>
                                                 <div className="flex items-center gap-2">
-                                                    <a href={`mailto:${email}`} className="text-white hover:text-primary transition-colors">{email}</a>
+                                                    <a href={`mailto:${email}`} className="break-all text-white hover:text-primary transition-colors">{email}</a>
                                                     <Tooltip>
                                                         <TooltipTrigger asChild>
                                                             <Button variant="ghost" size="icon" className="h-6 w-6 ml-auto" onClick={handleCopy}>
@@ -172,6 +172,7 @@ export function ContactHologram() {
                                             <a
                                                 key={idx}
                                                 href={social.href}
+                                                aria-label={social.label}
                                                 target="_blank"
                                                 rel="noreferrer"
                                                 className="p-3 rounded-lg border border-white/10 bg-white/5 hover:bg-primary hover:text-black hover:border-primary transition-all duration-300"

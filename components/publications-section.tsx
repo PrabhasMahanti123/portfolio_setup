@@ -60,7 +60,7 @@ export function PublicationsSection() {
                   <div className="flex-1">
                     <h3 className="text-xl md:text-2xl font-heading font-bold mb-3 group-hover:gradient-text transition-all duration-300">
                       <a
-                        href="https://ieeexplore.ieee.org/document/10531394"
+                        href="https://doi.org/10.1109/TEMSCON-ASPAC59527.2023.10531394"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="hover:underline flex items-center gap-2"
@@ -86,7 +86,7 @@ export function PublicationsSection() {
                       <span className="flex items-center gap-1">
                         DOI:{" "}
                         <a
-                          href="https://ieeexplore.ieee.org/document/10531394"
+                          href="https://doi.org/10.1109/TEMSCON-ASPAC59527.2023.10531394"
                           target="_blank"
                           rel="noopener noreferrer"
                           className="text-primary hover:underline"

@@ -23,6 +23,8 @@ const CertificationsSection = dynamic(() => import("../components/certifications
   loading: () => <div className="py-32 text-center text-white/50">Loading certifications...</div>
 })
 
+const PublicationsSection = dynamic(() => import("../components/publications-section").then(mod => ({ default: mod.PublicationsSection })))
+
 const ContactHologram = dynamic(() => import("../components/contact-hologram").then(mod => ({ default: mod.ContactHologram })), {
   loading: () => <div className="py-32 text-center text-white/50">Initializing connection...</div>
 })
@@ -37,7 +39,7 @@ const SkillsSection = dynamic(() => import("../components/skills-section").then(
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-black text-white selection:bg-violet-500/30 relative overflow-hidden cursor-none">
+    <main className="min-h-screen bg-black text-white selection:bg-violet-500/30 relative overflow-hidden">
       <BlobCursor />
       <ScrollProgress />
       <NeuralNetwork />
@@ -51,6 +53,7 @@ export default function Home() {
         <SkillsSection />
         <TimelineSection />
         <CertificationsSection />
+        <PublicationsSection />
         <ContactHologram />
         <Footer />
       </div>
