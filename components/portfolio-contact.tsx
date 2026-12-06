@@ -36,14 +36,14 @@ export function PortfolioContact() {
 
   return <section id="contact" className="section contact-section" aria-labelledby="contact-title">
     <div className="wrap contact-grid">
-      <div>
+      <div data-reveal>
         <p className="eyebrow">04 / GET IN TOUCH</p>
         <h2 id="contact-title">Have something<br />in mind?</h2>
         <p className="section-intro">Let’s talk about AI systems, interesting problems, or your next project.</p>
         <a className="contact-email" href={`mailto:${personalData.email}`}>{personalData.email}<ArrowUpRight size={20} aria-hidden="true" /></a>
         <p className="small-note">You can also reach me directly by email.</p>
       </div>
-      <form className="contact-form" action="/api/contact" method="post" onSubmit={handleSubmit} aria-label="Send a message" aria-busy={submitting}>
+      <form data-reveal data-delay="100" className="contact-form" action="/api/contact" method="post" onSubmit={handleSubmit} aria-label="Send a message" aria-busy={submitting}>
         <div className="form-row">
           <div className="field"><label htmlFor="contact-name">Name</label><input id="contact-name" name="name" autoComplete="name" placeholder="Your name" required maxLength={200} /></div>
           <div className="field"><label htmlFor="contact-email">Email</label><input id="contact-email" name="email" type="email" autoComplete="email" placeholder="you@example.com" required maxLength={254} /></div>

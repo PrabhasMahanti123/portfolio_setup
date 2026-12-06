@@ -17,3 +17,9 @@ npm run build
 Project descriptions reflect the shipped source. Resume benchmark claims have not been independently reproduced. The supplied PDF is available at `/Prabhas_Naidu_GenAI_Resume.pdf`.
 
 The contact API requires the mail configuration used in `app/api/contact/route.ts`. Optional chat requires `GEMINI_API_KEY` and a supported model configured in its route. Never commit credentials.
+
+## Design and motion references
+
+The animated design is an original implementation informed by [JS Mastery's portfolio](https://github.com/adrianhajdin/portfolio), [Magic UI's portfolio](https://github.com/magicuidesign/portfolio), and [Aceternity's lamp effect](https://ui.aceternity.com/components/lamp-effect). No template source or third-party assets are copied.
+
+Motion uses CSS transforms/opacity and the native Web Animations API. Intersection observers pause offscreen scenes, pointer effects use event-driven animation frames, and reduced-motion preferences disable animations. Content stays server-rendered and accessible without JavaScript. The diagrams are illustrative, not live application output.
