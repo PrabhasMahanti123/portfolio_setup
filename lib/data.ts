@@ -67,6 +67,14 @@ export const experienceData = [
     description: "Designed an Electronic Benefit Verification pipeline using Mistral OCR and LLMs to organize 60M+ drug records in PostgreSQL. Built audited batch processing, optimized queries with partitioning and indexing, and developed a Twilio/Gemini RAG call center assistant and SQL-agent appointment scheduling.",
     skills: ["Python", "Mistral", "PostgreSQL", "AWS", "LangChain", "Twilio", "Gemini"],
   },
+  {
+    id: 2,
+    title: "AI/ML Intern",
+    company: "OnFocus Software Pvt Ltd.",
+    date: "May 2024 – June 2024",
+    description: "Developed PropGPT using LangChain and RAG to streamline property data workflows. Built a dataset of 1,000+ TGRERA-registered properties for accurate real estate information retrieval.",
+    skills: ["Python", "LangChain", "OpenAI API", "FastAPI", "RAG"],
+  },
 ]
 
 export const certificationsData = [

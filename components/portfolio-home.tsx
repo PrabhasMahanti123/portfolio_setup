@@ -51,7 +51,7 @@ export function PortfolioHome() {
 
       <section id="experience" className="section" aria-labelledby="experience-title"><div className="wrap">
         <div className="section-heading" data-reveal><div><p className="eyebrow">02 / EXPERIENCE</p><h2 id="experience-title">Building with purpose.</h2></div><p>AI engineering in healthcare,<br />from data pipelines to conversation.</p></div>
-        {experienceData.map(job => <article className="experience-row" data-reveal key={job.id}><div className="experience-date"><span className="status-dot" /> {job.date}</div><div><p className="company-name">{job.company}</p><h3>Generative AI Engineer</h3><p className="experience-description">{job.description}</p><ul className="tag-list" aria-label="Skills used">{job.skills.map(skill => <li key={skill}>{skill}</li>)}</ul></div></article>)}
+        {experienceData.map(job => <article className="experience-row" data-reveal key={job.id}><div className="experience-date"><span className="status-dot" /> {job.date}</div><div><p className="company-name">{job.company}</p><h3>{job.title}</h3><p className="experience-description">{job.description}</p><ul className="tag-list" aria-label="Skills used">{job.skills.map(skill => <li key={skill}>{skill}</li>)}</ul></div></article>)}
       </div></section>
 
       <section id="about" className="section about-section" aria-labelledby="about-title"><div className="wrap">
