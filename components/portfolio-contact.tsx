@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react"
 import { ArrowUpRight, Send } from "lucide-react"
+import { AnimatedWords } from "./animated-words"
 import { personalData } from "@/lib/data"
 
 export function PortfolioContact() {
@@ -38,7 +39,7 @@ export function PortfolioContact() {
     <div className="wrap contact-grid">
       <div data-reveal>
         <p className="eyebrow">04 / GET IN TOUCH</p>
-        <h2 id="contact-title">Have something<br />in mind?</h2>
+        <h2 id="contact-title"><AnimatedWords text="Have something" /><br /><AnimatedWords text="in mind?" /></h2>
         <p className="section-intro">Let’s talk about AI systems, interesting problems, or your next project.</p>
         <a className="contact-email" href={`mailto:${personalData.email}`}>{personalData.email}<ArrowUpRight size={20} aria-hidden="true" /></a>
         <p className="small-note">You can also reach me directly by email.</p>

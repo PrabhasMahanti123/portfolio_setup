@@ -22,6 +22,18 @@ export function PortfolioMotion() {
             { opacity: 0, transform: "translateY(42px) scale(.98)" },
             { opacity: 1, transform: "translateY(0) scale(1)" },
           ], { duration: 850, delay, easing: "cubic-bezier(.16,1,.3,1)", fill: "backwards" }))
+          element.querySelectorAll<HTMLElement>(".word-reveal").forEach((word, index) => {
+            animations.push(word.animate([
+              { transform: "translateY(110%) rotate(3deg)", opacity: 0 },
+              { transform: "translateY(0) rotate(0)", opacity: 1 },
+            ], { duration: 750, delay: delay + index * 65, easing: "cubic-bezier(.16,1,.3,1)", fill: "backwards" }))
+          })
+          Array.from(element.querySelectorAll<HTMLElement>(".tag-list li,.skill-list li")).slice(0, 8).forEach((tag, index) => {
+            animations.push(tag.animate([
+              { transform: "translateY(12px)", opacity: 0 },
+              { transform: "translateY(0)", opacity: 1 },
+            ], { duration: 500, delay: delay + 160 + index * 45, easing: "cubic-bezier(.16,1,.3,1)", fill: "backwards" }))
+          })
           revealObserver.unobserve(element)
         })
       }, { threshold: .08 })
@@ -35,6 +47,7 @@ export function PortfolioMotion() {
       const sectionObserver = new IntersectionObserver(entries => {
         entries.forEach(entry => {
           if (!entry.isIntersecting) return
+          entry.target.classList.add("section-arrived")
           document.querySelectorAll<HTMLAnchorElement>(".dock-link").forEach(link => {
             if (link.hash === `#${entry.target.id}`) link.setAttribute("aria-current", "location")
             else link.removeAttribute("aria-current")
@@ -45,6 +58,33 @@ export function PortfolioMotion() {
 
       const pointerCleanups: Array<() => void> = []
       if (precisePointer.matches) {
+        document.querySelectorAll<HTMLElement>(".button").forEach(button => {
+          let frame = 0
+          const move = (event: PointerEvent) => {
+            if (button.matches(":disabled")) return
+            cancelAnimationFrame(frame)
+            const { clientX, clientY } = event
+            frame = requestAnimationFrame(() => {
+              const rect = button.getBoundingClientRect()
+              const x = Math.max(-1, Math.min(1, (clientX - rect.left) / rect.width * 2 - 1))
+              const y = Math.max(-1, Math.min(1, (clientY - rect.top) / rect.height * 2 - 1))
+              button.style.setProperty("--mag-x", `${x * 5}px`)
+              button.style.setProperty("--mag-y", `${y * 4}px`)
+            })
+          }
+          const leave = () => {
+            cancelAnimationFrame(frame)
+            button.style.setProperty("--mag-x", "0px")
+            button.style.setProperty("--mag-y", "0px")
+          }
+          button.addEventListener("pointermove", move, { passive: true })
+          button.addEventListener("pointerleave", leave)
+          pointerCleanups.push(() => {
+            leave()
+            button.removeEventListener("pointermove", move)
+            button.removeEventListener("pointerleave", leave)
+          })
+        })
         document.querySelectorAll<HTMLElement>("[data-tilt]").forEach(card => {
           let frame = 0
           const move = (event: PointerEvent) => {
@@ -99,6 +139,7 @@ export function PortfolioMotion() {
         window.removeEventListener("resize", updateProgress)
         document.removeEventListener("visibilitychange", updateVisibility)
         document.querySelectorAll(".motion-zone").forEach(element => element.classList.remove("in-view"))
+        document.querySelectorAll(".section-arrived").forEach(element => element.classList.remove("section-arrived"))
         document.documentElement.classList.remove("motion-paused")
       }
     }
