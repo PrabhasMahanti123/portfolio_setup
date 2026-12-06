@@ -42,7 +42,7 @@ export const projectsData = [
     description: "A reference implementation for question answering over clinical PDFs, with page-level evidence, BM25 and vector retrieval, optional Gemini generation, a FastAPI service, and Streamlit interface.",
     tags: ["Python", "ChromaDB", "FastAPI", "LangChain", "Streamlit"],
     link: "https://github.com/PrabhasMahanti123/MediRAG",
-    status: "Reference implementation",
+    status: "Source available",
     category: "AI", featured: true,
     gradient: "from-violet-500 to-fuchsia-500",
   },
