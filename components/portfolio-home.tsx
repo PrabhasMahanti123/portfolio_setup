@@ -40,7 +40,7 @@ export function PortfolioHome() {
         <div className="section-heading" data-reveal><div><p className="eyebrow">01 / SELECTED WORK</p><h2 id="projects-title"><AnimatedWords text="Selected work." /><br /><span className="section-title-accent">Built to solve.</span></h2></div><p>Three projects at the intersection<br />of AI, automation, and real-world problems.</p></div>
         <div className="project-grid">{projectsData.map((project, index) => {
           const Icon = projectIcons[index]
-          return <div className="project-shell" key={project.id} data-reveal data-delay={index * 100}><article className={`project-card motion-zone project-${index + 1}`} data-tilt>
+          return <div className="project-shell" key={project.id}><article className={`project-card motion-zone project-${index + 1}`} data-tilt>
             <div className="project-top"><span className="project-icon"><Icon size={24} strokeWidth={1.5} aria-hidden="true" /></span><span className="project-index">0{index + 1}</span></div>
             <ProjectScene index={index} />
             <p className="project-status"><span className="status-dot" /> {project.status}</p>
