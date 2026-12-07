@@ -1,10 +1,10 @@
-import { ArrowUpRight, ArrowDown, Download, Github, Linkedin, Mail, Code2, GraduationCap, Home, Briefcase, User, Sparkles } from "lucide-react"
+import { ArrowUpRight, ArrowDown, Download, Github, Linkedin, Mail, Code2, GraduationCap, Home, Briefcase, User } from "lucide-react"
 import { personalData, experienceData, skillsData, certificationsData } from "@/lib/data"
 import { PortfolioContact } from "./portfolio-contact"
 import { PortfolioBlogs } from "./portfolio-blogs"
 import { AnimatedWords } from "./animated-words"
 import { PortfolioMotion } from "./portfolio-motion"
-import { HeroAtmosphere } from "./portfolio-scenes"
+import { SystemsLab } from "./systems-lab"
 import { ProjectJourney } from "./project-journey"
 
 
@@ -21,21 +21,18 @@ export function PortfolioHome() {
       </div>
     </header>
     <main id="main-content">
-      <section id="home" className="hero motion-zone">
-        <HeroAtmosphere />
-        <div className="orbital-machine" aria-hidden="true"><div className="machine-orbit orbit-a" /><div className="machine-orbit orbit-b" /><div className="machine-orbit orbit-c" /><div className="machine-core"><span>AI</span><small>HUMAN INTENT.<br />MACHINE INTELLIGENCE.</small></div><span className="machine-label label-a">01 / AGENTS</span><span className="machine-label label-b">02 / KNOWLEDGE</span><span className="machine-label label-c">03 / AUTOMATION</span></div>
-        <div className="hero-content wrap">
-          <p className="eyebrow hero-intro intro-one"><span className="status-dot" /> GENERATIVE AI ENGINEER <Sparkles size={13} aria-hidden="true" /></p>
-          <h1 className="cinematic-name"><span className="name-mask"><span>Prabhas Naidu</span></span><span className="name-mask"><span className="gradient-name">Mahanti.</span></span></h1>
-          <p className="hero-description hero-intro intro-two">Complex problems.<br /><em>Intelligent possibilities.</em></p>
-          <p className="hero-detail hero-intro intro-three">I build agentic workflows, grounded AI, and healthcare automation that turn complex problems into meaningful impact.</p>
-          <div className="hero-actions hero-intro intro-four"><a className="button button-primary" href="#projects">Explore my work <ArrowDown size={16} aria-hidden="true" /></a><a className="button button-secondary" href="/Prabhas_Naidu_GenAI_Resume.pdf" download>Download resume <Download size={16} aria-hidden="true" /></a></div>
-          <div className="hero-socials hero-intro intro-five"><a href={personalData.github} target="_blank" rel="noopener noreferrer"><Github size={17} aria-hidden="true" /> GitHub</a><span className="social-divider" /><a href={personalData.linkedin} target="_blank" rel="noopener noreferrer"><Linkedin size={17} aria-hidden="true" /> LinkedIn</a></div>
+      <section id="home" className="hero lab-hero motion-zone">
+        <div className="atelier-wrap">
+          <div className="hero-edition"><span>PRABHAS NAIDU MAHANTI / GENERATIVE AI ENGINEER</span><span>INDEPENDENT MIND. CONNECTED SYSTEMS.</span></div>
+          <h1 className="atelier-title"><span>Human ideas.</span><span>Machine <em>scale.</em><span className="title-asterisk" aria-hidden="true">✳</span></span></h1>
+          <div className="lab-hero-grid">
+            <div className="hero-manifesto"><p className="eyebrow"><span className="status-dot" /> ENGINEERING THE IN-BETWEEN</p><p className="manifesto-copy">Hi, I’m Prabhas.<br />I turn <em>“what if”</em> into<br /><strong>systems that work.</strong></p><p className="hero-detail">Agent teams. Grounded answers. Healthcare automation. Thoughtfully engineered, from the first question to the final outcome.</p><div className="hero-actions"><a className="button button-primary" href="#projects">Enter selected work <ArrowDown size={15} /></a><a className="resume-text" href="/Prabhas_Naidu_GenAI_Resume.pdf" download>Résumé <Download size={14} /></a></div><div className="hero-socials"><a href={personalData.github} target="_blank" rel="noopener noreferrer">GitHub <ArrowUpRight size={13} /></a><a href={personalData.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <ArrowUpRight size={13} /></a></div></div>
+            <SystemsLab />
+          </div>
+          <div className="hero-colophon"><span>BASED IN INDIA / BUILDING BEYOND BOUNDARIES</span><a href="#projects">SCROLL TO CONNECT THE DOTS <ArrowDown size={13} /></a></div>
         </div>
-        <a className="scroll-invitation" href="#projects"><span className="scroll-mouse"><i /></span><span>SCROLL TO EXPLORE</span></a>
-        <span className="hero-coordinate coordinate-left" aria-hidden="true">20.26 / PORTFOLIO</span><span className="hero-coordinate coordinate-right" aria-hidden="true">CRAFTED WITH INTENTION</span>
       </section>
-      <div className="technology-band motion-zone" aria-label="Core technologies"><div className="technology-track">{[0, 1].map(copy => <div className="technology-set" key={copy} aria-hidden={copy === 1 ? true : undefined}>{["PYTHON", "LANGCHAIN", "LANGGRAPH", "GENERATIVE AI", "FASTAPI", "AWS", "RAG SYSTEMS"].map(tech => <span key={tech}><Sparkles size={13} aria-hidden="true" />{tech}</span>)}</div>)}</div></div>
+      <section className="idea-bridge" aria-label="From complexity to clarity"><div className="bridge-sticky"><span className="bridge-label">THE PROCESS IS THE POINT.</span><div className="bridge-word word-complex">COMPLEXITY<span aria-hidden="true">↘</span></div><div className="bridge-word word-clarity"><span aria-hidden="true">↳</span>CLARITY.</div><p>Less noise. More purpose.<br />A few things I’ve built to get there.</p></div></section>
 
       <ProjectJourney />
 

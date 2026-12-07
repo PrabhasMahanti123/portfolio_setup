@@ -117,7 +117,7 @@ export function PortfolioMotion() {
       const progress = document.querySelector<HTMLElement>(".reading-progress")
       const journey = document.querySelector<HTMLElement>(".project-journey")
       const track = document.querySelector<HTMLElement>(".journey-track")
-      const machine = document.querySelector<HTMLElement>(".orbital-machine")
+      const dock = document.querySelector<HTMLElement>(".floating-dock")
       const chapterLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>("[data-chapter]"))
       const wideScreen = window.matchMedia("(min-width: 1000px)")
       document.documentElement.classList.add("journey-enhanced")
@@ -143,9 +143,7 @@ export function PortfolioMotion() {
         scrollFrame = requestAnimationFrame(() => {
           const total = document.documentElement.scrollHeight - window.innerHeight
           if (progress) progress.style.transform = `scaleX(${total > 0 ? window.scrollY / total : 0})`
-          if (machine && window.scrollY < window.innerHeight * 1.5) {
-            machine.style.transform = `translateY(${window.scrollY * .18}px) rotate(${-18 + window.scrollY * .06}deg)`
-          }
+          dock?.classList.toggle("dock-at-home", window.scrollY < window.innerHeight * .6)
           if (journey && track) {
             if (wideScreen.matches) {
               const rect = journey.getBoundingClientRect()
@@ -180,7 +178,7 @@ export function PortfolioMotion() {
         document.documentElement.classList.remove("motion-paused")
         document.documentElement.classList.remove("journey-enhanced")
         track?.style.removeProperty("transform")
-        machine?.style.removeProperty("transform")
+        dock?.classList.remove("dock-at-home")
         chapterLinks.forEach(link => { link.removeEventListener("click", jumpToChapter); link.removeAttribute("aria-current") })
         journey?.removeEventListener("focusin", focusChapter)
       }
