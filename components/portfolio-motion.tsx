@@ -115,11 +115,48 @@ export function PortfolioMotion() {
 
       let scrollFrame = 0
       const progress = document.querySelector<HTMLElement>(".reading-progress")
+      const journey = document.querySelector<HTMLElement>(".project-journey")
+      const track = document.querySelector<HTMLElement>(".journey-track")
+      const machine = document.querySelector<HTMLElement>(".orbital-machine")
+      const chapterLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>("[data-chapter]"))
+      const wideScreen = window.matchMedia("(min-width: 1000px)")
+      document.documentElement.classList.add("journey-enhanced")
+      const jumpToChapter = (event: MouseEvent) => {
+        if (!journey || !wideScreen.matches) return
+        event.preventDefault()
+        const index = Number((event.currentTarget as HTMLElement).dataset.chapter)
+        const top = journey.getBoundingClientRect().top + window.scrollY
+        window.scrollTo({ top: top + index / 2 * (journey.offsetHeight - window.innerHeight), behavior: "smooth" })
+      }
+      chapterLinks.forEach(link => link.addEventListener("click", jumpToChapter))
+      const focusChapter = (event: FocusEvent) => {
+        if (!journey || !wideScreen.matches) return
+        const panel = (event.target as HTMLElement).closest(".journey-panel")
+        if (!panel) return
+        const index = Array.from(journey.querySelectorAll(".journey-panel")).indexOf(panel)
+        const top = journey.getBoundingClientRect().top + window.scrollY
+        window.scrollTo({ top: top + index / 2 * (journey.offsetHeight - window.innerHeight), behavior: "instant" })
+      }
+      journey?.addEventListener("focusin", focusChapter)
       const updateProgress = () => {
         cancelAnimationFrame(scrollFrame)
         scrollFrame = requestAnimationFrame(() => {
           const total = document.documentElement.scrollHeight - window.innerHeight
           if (progress) progress.style.transform = `scaleX(${total > 0 ? window.scrollY / total : 0})`
+          if (machine && window.scrollY < window.innerHeight * 1.5) {
+            machine.style.transform = `translateY(${window.scrollY * .18}px) rotate(${-18 + window.scrollY * .06}deg)`
+          }
+          if (journey && track) {
+            if (wideScreen.matches) {
+              const rect = journey.getBoundingClientRect()
+              const fraction = Math.max(0, Math.min(1, -rect.top / (journey.offsetHeight - window.innerHeight)))
+              track.style.transform = `translate3d(${-fraction * (track.scrollWidth - track.clientWidth)}px,0,0)`
+              chapterLinks.forEach((link, index) => {
+                if (index === Math.round(fraction * 2)) link.setAttribute("aria-current", "step")
+                else link.removeAttribute("aria-current")
+              })
+            } else track.style.removeProperty("transform")
+          }
         })
       }
       const updateVisibility = () => document.documentElement.classList.toggle("motion-paused", document.hidden)
@@ -141,6 +178,11 @@ export function PortfolioMotion() {
         document.querySelectorAll(".motion-zone").forEach(element => element.classList.remove("in-view"))
         document.querySelectorAll(".section-arrived").forEach(element => element.classList.remove("section-arrived"))
         document.documentElement.classList.remove("motion-paused")
+        document.documentElement.classList.remove("journey-enhanced")
+        track?.style.removeProperty("transform")
+        machine?.style.removeProperty("transform")
+        chapterLinks.forEach(link => { link.removeEventListener("click", jumpToChapter); link.removeAttribute("aria-current") })
+        journey?.removeEventListener("focusin", focusChapter)
       }
     }
 

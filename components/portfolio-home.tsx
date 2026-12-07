@@ -1,12 +1,12 @@
-import { ArrowUpRight, ArrowDown, Download, Github, Linkedin, Mail, Code2, Workflow, BookOpen, ScanLine, GraduationCap, Home, Briefcase, User, Sparkles } from "lucide-react"
-import { personalData, projectsData, experienceData, skillsData, certificationsData } from "@/lib/data"
+import { ArrowUpRight, ArrowDown, Download, Github, Linkedin, Mail, Code2, GraduationCap, Home, Briefcase, User, Sparkles } from "lucide-react"
+import { personalData, experienceData, skillsData, certificationsData } from "@/lib/data"
 import { PortfolioContact } from "./portfolio-contact"
 import { PortfolioBlogs } from "./portfolio-blogs"
 import { AnimatedWords } from "./animated-words"
 import { PortfolioMotion } from "./portfolio-motion"
-import { HeroAtmosphere, ProjectScene } from "./portfolio-scenes"
+import { HeroAtmosphere } from "./portfolio-scenes"
+import { ProjectJourney } from "./project-journey"
 
-const projectIcons = [Workflow, BookOpen, ScanLine]
 
 
 export function PortfolioHome() {
@@ -23,10 +23,11 @@ export function PortfolioHome() {
     <main id="main-content">
       <section id="home" className="hero motion-zone">
         <HeroAtmosphere />
+        <div className="orbital-machine" aria-hidden="true"><div className="machine-orbit orbit-a" /><div className="machine-orbit orbit-b" /><div className="machine-orbit orbit-c" /><div className="machine-core"><span>AI</span><small>HUMAN INTENT.<br />MACHINE INTELLIGENCE.</small></div><span className="machine-label label-a">01 / AGENTS</span><span className="machine-label label-b">02 / KNOWLEDGE</span><span className="machine-label label-c">03 / AUTOMATION</span></div>
         <div className="hero-content wrap">
           <p className="eyebrow hero-intro intro-one"><span className="status-dot" /> GENERATIVE AI ENGINEER <Sparkles size={13} aria-hidden="true" /></p>
           <h1 className="cinematic-name"><span className="name-mask"><span>Prabhas Naidu</span></span><span className="name-mask"><span className="gradient-name">Mahanti.</span></span></h1>
-          <p className="hero-description hero-intro intro-two">Engineering intelligence.<br />Building <em>what’s next.</em></p>
+          <p className="hero-description hero-intro intro-two">Complex problems.<br /><em>Intelligent possibilities.</em></p>
           <p className="hero-detail hero-intro intro-three">I build agentic workflows, grounded AI, and healthcare automation that turn complex problems into meaningful impact.</p>
           <div className="hero-actions hero-intro intro-four"><a className="button button-primary" href="#projects">Explore my work <ArrowDown size={16} aria-hidden="true" /></a><a className="button button-secondary" href="/Prabhas_Naidu_GenAI_Resume.pdf" download>Download resume <Download size={16} aria-hidden="true" /></a></div>
           <div className="hero-socials hero-intro intro-five"><a href={personalData.github} target="_blank" rel="noopener noreferrer"><Github size={17} aria-hidden="true" /> GitHub</a><span className="social-divider" /><a href={personalData.linkedin} target="_blank" rel="noopener noreferrer"><Linkedin size={17} aria-hidden="true" /> LinkedIn</a></div>
@@ -36,20 +37,7 @@ export function PortfolioHome() {
       </section>
       <div className="technology-band motion-zone" aria-label="Core technologies"><div className="technology-track">{[0, 1].map(copy => <div className="technology-set" key={copy} aria-hidden={copy === 1 ? true : undefined}>{["PYTHON", "LANGCHAIN", "LANGGRAPH", "GENERATIVE AI", "FASTAPI", "AWS", "RAG SYSTEMS"].map(tech => <span key={tech}><Sparkles size={13} aria-hidden="true" />{tech}</span>)}</div>)}</div></div>
 
-      <section id="projects" className="section work-section" aria-labelledby="projects-title"><div className="wrap">
-        <div className="section-heading" data-reveal><div><p className="eyebrow">01 / SELECTED WORK</p><h2 id="projects-title"><AnimatedWords text="Selected work." /><br /><span className="section-title-accent">Built to solve.</span></h2></div><p>Three projects at the intersection<br />of AI, automation, and real-world problems.</p></div>
-        <div className="project-grid">{projectsData.map((project, index) => {
-          const Icon = projectIcons[index]
-          return <div className="project-shell" key={project.id}><article className={`project-card motion-zone project-${index + 1}`} data-tilt>
-            <div className="project-top"><span className="project-icon"><Icon size={24} strokeWidth={1.5} aria-hidden="true" /></span><span className="project-index">0{index + 1}</span></div>
-            <ProjectScene index={index} />
-            <p className="project-status"><span className="status-dot" /> {project.status}</p>
-            <h3>{project.title}</h3><p className="project-description">{project.description}</p>
-            <ul className="tag-list" aria-label="Technologies">{project.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
-            <a className="project-link" href={project.link} target="_blank" rel="noopener noreferrer" aria-label={`View ${project.title} source on GitHub`}>View source <ArrowUpRight size={18} aria-hidden="true" /></a>
-          </article></div>
-        })}</div>
-      </div></section>
+      <ProjectJourney />
 
       <section id="experience" className="section" aria-labelledby="experience-title"><div className="wrap">
         <div className="section-heading" data-reveal><div><p className="eyebrow">02 / EXPERIENCE</p><h2 id="experience-title"><AnimatedWords text="Building with purpose." /></h2></div><p>AI engineering in healthcare,<br />from data pipelines to conversation.</p></div>
