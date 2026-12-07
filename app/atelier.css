@@ -33,3 +33,64 @@ body{background:var(--bg)}
 .lab-run{font-size:10px}.lab-console>div{font-size:10px}.lab-topline{font-size:9px}.lab-modes button{font-size:11px}
 @media(max-width:650px){.lab-run{font-size:8px}.lab-console>div{font-size:7px}.lab-topline{font-size:7px}.lab-modes button{font-size:10px}}
 .floating-dock.dock-at-home:focus-within{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+.lab-stages {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid #b9bcae;
+}
+.lab-stages button {
+  min-height: 38px;
+  color: #424a38;
+  font-size: 11px;
+  border-bottom: 2px solid transparent;
+}
+.lab-stages button:hover,
+.lab-stages button[aria-pressed="true"] {
+  background: #faf8ed;
+  border-color: var(--signal);
+  color: var(--signal);
+}
+.inspect-blueprint {
+  display: inline-flex;
+  gap: 12px;
+  align-items: center;
+  padding: 9px 12px;
+  border: 1px solid #9da89b;
+  font-size: 13px;
+}
+.inspect-blueprint:hover { background: #ffffff1a; }
+.chapter-copy .chapter-link { margin-top: 14px; }
+.inspector-graph {
+  padding: 14px;
+  background: var(--paper);
+  --signal: var(--blue);
+}
+.blueprint-decisions {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  margin-top: 24px;
+}
+.blueprint-decisions dt { font-weight: 600; }
+.blueprint-decisions dd { margin-top: 6px; color: #bac4b2; }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .idea-bridge::after {
+      content: "";
+      display: block;
+      position: absolute;
+      inset: auto 0 0;
+      height: clamp(24px, 8vw, 110px);
+      background: var(--bg);
+      transform-origin: bottom;
+      animation: gallery-wipe linear both;
+      animation-timeline: view();
+      animation-range: entry 80% exit 40%;
+      pointer-events: none;
+    }
+    @keyframes gallery-wipe {
+      from { transform: scaleY(0); clip-path: polygon(0 100%,100% 60%,100% 100%,0 100%); }
+      to { transform: scaleY(1); clip-path: polygon(0 0,100% 0,100% 100%,0 100%); }
+    }
+  }
+}
