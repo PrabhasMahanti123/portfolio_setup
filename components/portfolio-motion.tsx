@@ -119,6 +119,8 @@ export function PortfolioMotion() {
       const track = document.querySelector<HTMLElement>(".journey-track")
       const dock = document.querySelector<HTMLElement>(".floating-dock")
       const chapterLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>("[data-chapter]"))
+      const panels = Array.from(track?.querySelectorAll<HTMLElement>(".journey-panel") ?? [])
+      let activeChapter = -1
       const wideScreen = window.matchMedia("(min-width: 1000px)")
       document.documentElement.classList.add("journey-enhanced")
       const jumpToChapter = (event: MouseEvent) => {
@@ -149,10 +151,21 @@ export function PortfolioMotion() {
               const rect = journey.getBoundingClientRect()
               const fraction = Math.max(0, Math.min(1, -rect.top / (journey.offsetHeight - window.innerHeight)))
               track.style.transform = `translate3d(${-fraction * (track.scrollWidth - track.clientWidth)}px,0,0)`
-              chapterLinks.forEach((link, index) => {
-                if (index === Math.round(fraction * 2)) link.setAttribute("aria-current", "step")
-                else link.removeAttribute("aria-current")
+              const position = fraction * (panels.length - 1)
+              panels.forEach((panel, index) => {
+                const offset = Math.max(-1, Math.min(1, index - position))
+                panel.style.setProperty("--chapter-art-shift", `${offset * 72}px`)
+                panel.style.setProperty("--chapter-copy-shift", `${offset * 32}px`)
               })
+
+              const nextChapter = Math.round(position)
+              if (nextChapter !== activeChapter) {
+                activeChapter = nextChapter
+                chapterLinks.forEach((link, index) => {
+                  if (index === activeChapter) link.setAttribute("aria-current", "step")
+                  else link.removeAttribute("aria-current")
+                })
+              }
             } else track.style.removeProperty("transform")
           }
         })
@@ -178,6 +191,10 @@ export function PortfolioMotion() {
         document.documentElement.classList.remove("motion-paused")
         document.documentElement.classList.remove("journey-enhanced")
         track?.style.removeProperty("transform")
+        panels.forEach(panel => {
+          panel.style.removeProperty("--chapter-art-shift")
+          panel.style.removeProperty("--chapter-copy-shift")
+        })
         dock?.classList.remove("dock-at-home")
         chapterLinks.forEach(link => { link.removeEventListener("click", jumpToChapter); link.removeAttribute("aria-current") })
         journey?.removeEventListener("focusin", focusChapter)

@@ -147,3 +147,62 @@ body{background:var(--bg)}
     }
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .journey-navigation a {
+    transition: color .25s ease, border-color .35s ease;
+  }
+
+  @media (min-width: 1000px) {
+    .journey-enhanced .chapter-copy > * {
+      translate: var(--chapter-copy-shift, 0px) 0;
+    }
+    .journey-enhanced .chapter-art .project-blueprint {
+      translate: var(--chapter-art-shift, 0px) 0;
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    .experience-row { view-timeline-name: --experience-entry; }
+    .blog-card { view-timeline-name: --article-entry; }
+
+    .experience-row .company-name,
+    .experience-row .experience-description,
+    .experience-row .tag-list {
+      animation: portfolio-detail-in linear both;
+      animation-timeline: --experience-entry;
+      animation-range: entry 15% cover 34%;
+    }
+    .experience-row .tag-list {
+      animation-range: entry 30% cover 39%;
+    }
+
+    .blog-card h3,
+    .blog-card .blog-action {
+      animation: portfolio-detail-in linear both;
+      animation-timeline: --article-entry;
+      animation-range: entry 10% cover 34%;
+    }
+    .blog-card .blog-action {
+      animation-range: entry 25% cover 42%;
+    }
+
+    @media (max-width: 999px) {
+      .journey-panel { view-timeline: --mobile-chapter block; }
+      .chapter-art .project-blueprint {
+        animation: mobile-blueprint-in linear both;
+        animation-timeline: --mobile-chapter;
+        animation-range: entry 0% cover 35%;
+      }
+    }
+
+    @keyframes portfolio-detail-in {
+      from { opacity: .55; translate: 0 18px; }
+      to { opacity: 1; translate: 0 0; }
+    }
+    @keyframes mobile-blueprint-in {
+      from { opacity: .65; translate: 0 34px; scale: .94; }
+      to { opacity: 1; translate: 0 0; scale: 1; }
+    }
+  }
+}
