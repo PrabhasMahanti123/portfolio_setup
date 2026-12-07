@@ -94,3 +94,56 @@ body{background:var(--bg)}
     }
   }
 }
+
+/* Animate existing elements without changing their layout. */
+@media (prefers-reduced-motion: no-preference) {
+  .systems-lab .blueprint-node rect {
+    transition: fill .35s ease, stroke .35s ease, stroke-width .25s ease;
+  }
+  .systems-lab .node-current circle {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: signal-pulse .55s ease-out both;
+  }
+  .blueprint-dialog[open] .inspector-graph,
+  .blueprint-dialog[open] .blueprint-decisions > div {
+    animation: detail-arrive .65s cubic-bezier(.16,1,.3,1) both;
+  }
+  .blueprint-dialog[open] .blueprint-decisions > div:first-child { animation-delay: .09s; }
+  .blueprint-dialog[open] .blueprint-decisions > div:last-child { animation-delay: .17s; }
+
+  @keyframes signal-pulse {
+    0% { transform: scale(.65); opacity: .55; }
+    45% { transform: scale(2); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  @keyframes detail-arrive {
+    from { opacity: .4; transform: translateY(22px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @supports (animation-timeline: view()) {
+    main > .section > .wrap {
+      animation: section-unfold linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+    .journey-panel {
+      view-timeline-name: --project-passage;
+      view-timeline-axis: inline;
+    }
+    .journey-enhanced .chapter-ghost {
+      animation: chapter-drift linear both;
+      animation-timeline: --project-passage;
+      animation-range: cover 0% cover 100%;
+    }
+    @keyframes section-unfold {
+      from { clip-path: inset(0 6% 0 round 16px); }
+      to { clip-path: inset(0); }
+    }
+    @keyframes chapter-drift {
+      from { translate: 56px 0; }
+      to { translate: -56px 0; }
+    }
+  }
+}
