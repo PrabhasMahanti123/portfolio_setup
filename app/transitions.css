@@ -44,5 +44,5 @@
   @keyframes reader-scroll-stage{from{opacity:.3;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
  }
 }
-@media(max-width:760px){.work-section{overflow:hidden}}
+@media(max-width:760px){.work-section{overflow:clip}}
 @media(prefers-reduced-motion:reduce){.project-shell,.section-heading h2,.experience-row,.blog-card,.blog-dialog section{animation:none!important;transform:none!important;opacity:1!important}}
